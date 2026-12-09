@@ -9,7 +9,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -38,16 +38,16 @@ fun KatanaSearchTopAppBar(
     onClear: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    var focusRequested by rememberSaveable { mutableStateOf(false) }
+    var isFocusRequested by rememberSaveable { mutableStateOf(false) }
     var search by rememberSaveable { mutableStateOf(String.empty) }
 
     val focusManager = LocalFocusManager.current
     val focusRequester = remember { FocusRequester() }
 
     // Request focus only the first time
-    if (!focusRequested) {
-        LaunchedEffect(Unit) {
-            focusRequested = true
+    if (!isFocusRequested) {
+        SideEffect {
+            isFocusRequested = true
             focusRequester.requestFocus()
         }
     }
@@ -55,9 +55,9 @@ fun KatanaSearchTopAppBar(
     TextField(
         modifier = modifier.fillMaxWidth().focusRequester(focusRequester),
         value = search,
-        onValueChange = {
-            search = it
-            onValueChange(it)
+        onValueChange = { value ->
+            search = value
+            onValueChange(value)
         },
         placeholder = { Text(text = searchPlaceholder) },
         leadingIcon = {

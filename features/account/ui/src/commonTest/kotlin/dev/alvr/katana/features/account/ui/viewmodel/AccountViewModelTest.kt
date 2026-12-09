@@ -37,7 +37,7 @@ internal class AccountViewModelTest : FreeSpec() {
                 "successfully" {
                     every { observeUserInfoUseCase.flow } returns flowOf(userInfo.right())
 
-                    viewModel.test { expectState { copy(userInfo = userInfoUi, loading = false, error = false) } }
+                    viewModel.test { expectState { copy(userInfo = userInfoUi, isLoading = false, isError = false) } }
 
                     verifySuspend(mode = VerifyMode.exactly(1)) { observeUserInfoUseCase(Unit) }
                     verify(mode = VerifyMode.exactly(1)) { observeUserInfoUseCase.flow }
@@ -46,7 +46,7 @@ internal class AccountViewModelTest : FreeSpec() {
                 "unsuccessfully" {
                     every { observeUserInfoUseCase.flow } returns flowOf(UserFailure.GettingUserInfo.left())
 
-                    viewModel.test { expectState { copy(loading = false, error = true) } }
+                    viewModel.test { expectState { copy(isLoading = false, isError = true) } }
 
                     verifySuspend(mode = VerifyMode.exactly(1)) { observeUserInfoUseCase(Unit) }
                     verify(mode = VerifyMode.exactly(1)) { observeUserInfoUseCase.flow }
@@ -60,7 +60,7 @@ internal class AccountViewModelTest : FreeSpec() {
                     everySuspend { logOutUseCase(Unit) } returns Unit.right()
 
                     viewModel.test {
-                        expectState { copy(userInfo = userInfoUi, loading = false, error = false) }
+                        expectState { copy(userInfo = userInfoUi, isLoading = false, isError = false) }
                         intent(AccountIntent.Logout)
                         expectState { copy(userInfo = null) }
                         expectEffect(AccountEffect.LoggingOutSuccess)
@@ -74,7 +74,7 @@ internal class AccountViewModelTest : FreeSpec() {
                     everySuspend { logOutUseCase(Unit) } returns SessionFailure.LoggingOut.left()
 
                     viewModel.test {
-                        expectState { copy(userInfo = userInfoUi, loading = false, error = false) }
+                        expectState { copy(userInfo = userInfoUi, isLoading = false, isError = false) }
                         intent(AccountIntent.Logout)
                         expectState { copy(userInfo = null) }
                         expectEffect(AccountEffect.LoggingOutFailure)

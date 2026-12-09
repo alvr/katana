@@ -1,7 +1,7 @@
 package dev.alvr.katana.core.ui.symbols
 
 val KatanaSymbols.MangaLibrary by
-    KatanaSymbol(autoMirror = true) {
+    KatanaSymbol(isAutoMirrored = true) {
         moveTo(440f, 560f)
         horizontalLineToRelative(80f)
         quadToRelative(17f, 0f, 28.5f, -11.5f)

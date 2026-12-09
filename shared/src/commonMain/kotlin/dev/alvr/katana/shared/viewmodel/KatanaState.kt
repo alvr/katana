@@ -8,7 +8,7 @@ import kotlinx.collections.immutable.persistentListOf
 
 @Immutable
 internal data class KatanaState(
-    val loading: Boolean = true,
-    val sessionActive: Boolean = false,
+    val isLoading: Boolean = true,
+    val isSessionActive: Boolean = false,
     val navigationBarItems: ImmutableList<MainNavigationBarItem> = persistentListOf(),
 ) : UiState

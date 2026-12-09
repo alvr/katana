@@ -20,11 +20,14 @@ abstract class UseCase<in P, out R> internal constructor(private val dispatcher:
 
 interface KatanaEitherUseCase<in P, out R> : KatanaUseCase<P, Either<Failure, R>>
 
+// leaves the abstract `run` to the concrete use cases
+@Suppress("AbstractClassCanBeConcreteClass")
 abstract class EitherUseCase<in P, out R>(dispatcher: KatanaDispatcher) :
     UseCase<P, Either<Failure, R>>(dispatcher), KatanaEitherUseCase<P, R>
 
 interface KatanaOptionUseCase<in P, out R> : KatanaUseCase<P, Option<R>>
 
+@Suppress("AbstractClassCanBeConcreteClass")
 abstract class OptionUseCase<in P, out R>(dispatcher: KatanaDispatcher) :
     UseCase<P, Option<R>>(dispatcher), KatanaOptionUseCase<P, R>
 

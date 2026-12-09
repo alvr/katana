@@ -32,9 +32,9 @@ internal sealed interface MediaListItem {
     val progress: Int
     val total: Int?
     val repeat: Int
-    val private: Boolean
+    val isPrivate: Boolean
     val notes: String
-    val hiddenFromStatusLists: Boolean
+    val isHiddenFromStatusLists: Boolean
     val startedAt: LocalDate?
     val completedAt: LocalDate?
     val updatedAt: LocalDateTime?
@@ -49,9 +49,9 @@ internal sealed interface MediaListItem {
         override val progress: Int,
         override val total: Int?,
         override val repeat: Int,
-        override val private: Boolean,
+        override val isPrivate: Boolean,
         override val notes: String,
-        override val hiddenFromStatusLists: Boolean,
+        override val isHiddenFromStatusLists: Boolean,
         override val startedAt: LocalDate?,
         override val completedAt: LocalDate?,
         override val updatedAt: LocalDateTime?,
@@ -70,9 +70,9 @@ internal sealed interface MediaListItem {
         override val progress: Int,
         override val total: Int?,
         override val repeat: Int,
-        override val private: Boolean,
+        override val isPrivate: Boolean,
         override val notes: String,
-        override val hiddenFromStatusLists: Boolean,
+        override val isHiddenFromStatusLists: Boolean,
         override val startedAt: LocalDate?,
         override val completedAt: LocalDate?,
         override val updatedAt: LocalDateTime?,

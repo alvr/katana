@@ -34,7 +34,7 @@ internal class KatanaViewModelTest : BehaviorSpec() {
                     then("it should update the state with the active session") {
                         every { observeActiveSession.flow } returns flowOf(true.right())
 
-                        viewModel.test { expectState { copy(loading = false, sessionActive = true) } }
+                        viewModel.test { expectState { copy(isLoading = false, isSessionActive = true) } }
 
                         verifySuspend(mode = VerifyMode.exactly(1)) { observeActiveSession(Unit) }
                         verify(mode = VerifyMode.exactly(1)) { observeActiveSession.flow }
@@ -50,8 +50,8 @@ internal class KatanaViewModelTest : BehaviorSpec() {
                                 }
 
                             viewModel.test {
-                                expectState { copy(loading = false, sessionActive = true) }
-                                expectState { copy(loading = false, sessionActive = false) }
+                                expectState { copy(isLoading = false, isSessionActive = true) }
+                                expectState { copy(isLoading = false, isSessionActive = false) }
                             }
 
                             verifySuspend(mode = VerifyMode.exactly(1)) { observeActiveSession(Unit) }
@@ -64,7 +64,7 @@ internal class KatanaViewModelTest : BehaviorSpec() {
                     then("it should update the state without the active session") {
                         every { observeActiveSession.flow } returns flowOf(false.right())
 
-                        viewModel.test { expectState { copy(loading = false, sessionActive = false) } }
+                        viewModel.test { expectState { copy(isLoading = false, isSessionActive = false) } }
 
                         verifySuspend(mode = VerifyMode.exactly(1)) { observeActiveSession(Unit) }
                         verify(mode = VerifyMode.exactly(1)) { observeActiveSession.flow }
@@ -75,7 +75,7 @@ internal class KatanaViewModelTest : BehaviorSpec() {
                     then("it should update the state without the active session") {
                         every { observeActiveSession.flow } returns flowOf(SessionFailure.CheckingActiveSession.left())
 
-                        viewModel.test { expectState { copy(loading = false, sessionActive = false) } }
+                        viewModel.test { expectState { copy(isLoading = false, isSessionActive = false) } }
 
                         verifySuspend(mode = VerifyMode.exactly(1)) { observeActiveSession(Unit) }
                         verify(mode = VerifyMode.exactly(1)) { observeActiveSession.flow }

@@ -19,9 +19,9 @@ internal class FuzzyDateMapperTest :
 
             @Suppress("RedundantNullableReturnType")
             "a nullable Date with value" {
-                val date: LocalDate? = LocalDate(2022, 7, 20)
+                val date = LocalDate(year = 2022, month = 7, day = 20)
 
-                date?.toFuzzyDate().shouldNotBeNull() shouldBeEqual
+                date.toFuzzyDate().shouldNotBeNull() shouldBeEqual
                     FuzzyDateInput(
                         year = Optional.Present(2022),
                         month = Optional.Present(7),
@@ -30,7 +30,7 @@ internal class FuzzyDateMapperTest :
             }
 
             "a valid Date" {
-                LocalDate(2022, 7, 20).toFuzzyDate().shouldNotBeNull() shouldBeEqual
+                LocalDate(year = 2022, month = 7, day = 20).toFuzzyDate().shouldNotBeNull() shouldBeEqual
                     FuzzyDateInput(
                         year = Optional.Present(2022),
                         month = Optional.Present(7),

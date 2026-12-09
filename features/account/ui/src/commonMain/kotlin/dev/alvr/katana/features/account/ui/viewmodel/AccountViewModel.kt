@@ -31,8 +31,10 @@ internal class AccountViewModel(
         execute(
             useCase = observeUserInfoUseCase,
             params = Unit,
-            onFailure = { state { copy(error = true, loading = false) } },
-            onSuccess = { userInfo -> state { copy(error = false, loading = false, userInfo = userInfo.toEntity()) } },
+            onFailure = { state { copy(isError = true, isLoading = false) } },
+            onSuccess = { userInfo ->
+                state { copy(isError = false, isLoading = false, userInfo = userInfo.toEntity()) }
+            },
         )
     }
 

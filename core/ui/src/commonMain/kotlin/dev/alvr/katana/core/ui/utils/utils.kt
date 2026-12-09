@@ -12,12 +12,12 @@ fun isLandscape(): Boolean {
     val windowSizeClass = calculateWindowSizeClass()
 
     return remember(windowSizeClass.widthSizeClass, windowSizeClass.heightSizeClass) {
-        val expanded = windowSizeClass.widthSizeClass == WindowWidthSizeClass.Expanded
-        val medium =
+        val isExpanded = windowSizeClass.widthSizeClass == WindowWidthSizeClass.Expanded
+        val isMedium =
             windowSizeClass.widthSizeClass == WindowWidthSizeClass.Medium &&
                 windowSizeClass.heightSizeClass == WindowHeightSizeClass.Compact
 
-        expanded || medium
+        isExpanded || isMedium
     }
 }
 

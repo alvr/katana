@@ -3,6 +3,7 @@ package dev.alvr.katana.core.remote
 import arrow.core.Either
 import arrow.core.Option
 import com.apollographql.apollo.ApolloCall
+import com.apollographql.apollo.api.ApolloResponse
 import com.apollographql.apollo.api.Operation
 import com.apollographql.apollo.api.Optional
 import com.apollographql.apollo.api.Query
@@ -39,8 +40,11 @@ fun Throwable.toFailure(
         else -> unknown
     }
 
-suspend fun <D : Operation.Data> ApolloCall<D>.executeOrThrow() =
-    execute().also { response -> response.exception?.let { throw it } }
+suspend fun <D : Operation.Data> ApolloCall<D>.executeOrThrow(): ApolloResponse<D> {
+    val response = execute()
+    response.exception?.let { throw it }
+    return response
+}
 
 fun <D : Query.Data> ApolloCall<D>.watchFiltered() = watch().filterNot { it.exception is CacheMissException }
 

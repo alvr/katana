@@ -24,13 +24,14 @@ internal val animeListItem1 =
         progress = 233,
         total = null,
         repeat = Int.zero,
-        private = false,
+        isPrivate = false,
         notes = String.empty,
-        hiddenFromStatusLists = false,
+        isHiddenFromStatusLists = false,
         nextEpisode = null,
-        startedAt = LocalDate(2020, 1, 20),
-        completedAt = LocalDate(2023, 1, 20),
-        updatedAt = LocalDateTime(LocalDate(2020, 1, 20), LocalTime(12, 0)),
+        startedAt = LocalDate(year = 2020, month = 1, day = 20),
+        completedAt = LocalDate(year = 2023, month = 1, day = 20),
+        updatedAt =
+            LocalDateTime(date = LocalDate(year = 2020, month = 1, day = 20), time = LocalTime(hour = 12, minute = 0)),
     )
 
 internal val animeListItem2 =
@@ -44,13 +45,17 @@ internal val animeListItem2 =
         progress = 234,
         total = null,
         repeat = Int.zero,
-        private = true,
+        isPrivate = true,
         notes = String.empty,
-        hiddenFromStatusLists = false,
+        isHiddenFromStatusLists = false,
         nextEpisode =
             MediaListItem.AnimeListItem.NextEpisode(
                 number = Int.zero,
-                date = LocalDateTime(LocalDate(2020, 1, 20), LocalTime(12, 0)),
+                date =
+                    LocalDateTime(
+                        date = LocalDate(year = 2020, month = 1, day = 20),
+                        time = LocalTime(hour = 12, minute = 0),
+                    ),
             ),
         startedAt = null,
         completedAt = null,
@@ -70,12 +75,13 @@ internal val mangaListItem1 =
         volumesProgress = Int.zero,
         volumesTotal = Int.zero,
         repeat = Int.zero,
-        private = false,
+        isPrivate = false,
         notes = String.empty,
-        hiddenFromStatusLists = false,
-        startedAt = LocalDate(2020, 1, 20),
-        completedAt = LocalDate(2023, 1, 20),
-        updatedAt = LocalDateTime(LocalDate(2020, 1, 20), LocalTime(12, 0)),
+        isHiddenFromStatusLists = false,
+        startedAt = LocalDate(year = 2020, month = 1, day = 20),
+        completedAt = LocalDate(year = 2023, month = 1, day = 20),
+        updatedAt =
+            LocalDateTime(date = LocalDate(year = 2020, month = 1, day = 20), time = LocalTime(hour = 12, minute = 0)),
     )
 
 internal val mangaListItem2 =
@@ -91,9 +97,9 @@ internal val mangaListItem2 =
         total = null,
         volumesTotal = null,
         repeat = Int.zero,
-        private = true,
+        isPrivate = true,
         notes = String.empty,
-        hiddenFromStatusLists = false,
+        isHiddenFromStatusLists = false,
         startedAt = null,
         completedAt = null,
         updatedAt = null,
@@ -108,12 +114,16 @@ internal val animeMediaEntry1 =
                 progress = 233,
                 progressVolumes = Int.zero,
                 repeat = Int.zero,
-                private = false,
+                isPrivate = false,
                 notes = String.empty,
-                hiddenFromStatusLists = false,
-                startedAt = LocalDate(2020, 1, 20),
-                completedAt = LocalDate(2023, 1, 20),
-                updatedAt = LocalDateTime(LocalDate(2020, 1, 20), LocalTime(12, 0)),
+                isHiddenFromStatusLists = false,
+                startedAt = LocalDate(year = 2020, month = 1, day = 20),
+                completedAt = LocalDate(year = 2023, month = 1, day = 20),
+                updatedAt =
+                    LocalDateTime(
+                        date = LocalDate(year = 2020, month = 1, day = 20),
+                        time = LocalTime(hour = 12, minute = 0),
+                    ),
             ),
         entry =
             MediaEntry.Anime(
@@ -138,9 +148,9 @@ internal val animeMediaEntry2 =
                 progress = 234,
                 progressVolumes = Int.zero,
                 repeat = Int.zero,
-                private = true,
+                isPrivate = true,
                 notes = String.empty,
-                hiddenFromStatusLists = false,
+                isHiddenFromStatusLists = false,
                 startedAt = null,
                 completedAt = null,
                 updatedAt = null,
@@ -158,7 +168,11 @@ internal val animeMediaEntry2 =
                 nextEpisode =
                     MediaEntry.Anime.NextEpisode(
                         number = Int.zero,
-                        at = LocalDateTime(LocalDate(2020, 1, 20), LocalTime(12, 0)),
+                        at =
+                            LocalDateTime(
+                                date = LocalDate(year = 2020, month = 1, day = 20),
+                                time = LocalTime(hour = 12, minute = 0),
+                            ),
                     ),
             ),
     )
@@ -172,12 +186,16 @@ internal val mangaMediaEntry1 =
                 progress = 233,
                 progressVolumes = Int.zero,
                 repeat = Int.zero,
-                private = false,
+                isPrivate = false,
                 notes = String.empty,
-                hiddenFromStatusLists = false,
-                startedAt = LocalDate(2020, 1, 20),
-                completedAt = LocalDate(2023, 1, 20),
-                updatedAt = LocalDateTime(LocalDate(2020, 1, 20), LocalTime(12, 0)),
+                isHiddenFromStatusLists = false,
+                startedAt = LocalDate(year = 2020, month = 1, day = 20),
+                completedAt = LocalDate(year = 2023, month = 1, day = 20),
+                updatedAt =
+                    LocalDateTime(
+                        date = LocalDate(year = 2020, month = 1, day = 20),
+                        time = LocalTime(hour = 12, minute = 0),
+                    ),
             ),
         entry =
             MediaEntry.Manga(
@@ -202,9 +220,9 @@ internal val mangaMediaEntry2 =
                 progress = 234,
                 progressVolumes = Int.zero,
                 repeat = Int.zero,
-                private = true,
+                isPrivate = true,
                 notes = String.empty,
-                hiddenFromStatusLists = false,
+                isHiddenFromStatusLists = false,
                 startedAt = null,
                 completedAt = null,
                 updatedAt = null,

@@ -125,7 +125,7 @@ class KatanaHomeScaffoldState {
     internal var topAppBarStyle by mutableStateOf(TopAppBarStyle.Normal)
         private set
 
-    var showTopAppBarActions by mutableStateOf(true)
+    var isTopAppBarActionsVisible by mutableStateOf(true)
 
     internal fun searchToolbar() {
         topAppBarStyle = TopAppBarStyle.Search
@@ -138,11 +138,11 @@ class KatanaHomeScaffoldState {
     companion object {
         internal val saver: Saver<KatanaHomeScaffoldState, *> =
             listSaver(
-                save = { listOf<Any>(it.topAppBarStyle, it.showTopAppBarActions) },
-                restore = {
+                save = { listOf<Any>(it.topAppBarStyle, it.isTopAppBarActionsVisible) },
+                restore = { saved ->
                     KatanaHomeScaffoldState().apply {
-                        topAppBarStyle = it.first() as TopAppBarStyle
-                        showTopAppBarActions = it.last() as Boolean
+                        topAppBarStyle = saved.first() as TopAppBarStyle
+                        isTopAppBarActionsVisible = saved.last() as Boolean
                     }
                 },
             )

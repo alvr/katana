@@ -37,16 +37,18 @@ interface ApolloProviders {
     ): HttpInterceptor =
         object : HttpInterceptor {
             override suspend fun intercept(request: HttpRequest, chain: HttpInterceptorChain): HttpResponse {
+                val token = getTokenUseCase().getOrNull()?.token
+
                 val requestWithAuth =
                     request
                         .newBuilder()
                         .apply {
-                            getTokenUseCase().getOrNull()?.token?.let { token ->
-                                addHeader("Authorization", "Bearer $token")
+                            if (token != null) {
+                                addHeader(name = "Authorization", value = "Bearer $token")
                             }
                         }
-                        .addHeader("Accept", "application/json")
-                        .addHeader("Content-Type", "application/json")
+                        .addHeader(name = "Accept", value = "application/json")
+                        .addHeader(name = "Content-Type", value = "application/json")
                         .build()
 
                 val response = chain.proceed(requestWithAuth)

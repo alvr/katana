@@ -2,12 +2,14 @@ package dev.alvr.katana.core.ui.theme
 
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.ReadOnlyComposable
 
 val WindowInsets.Companion.noInsets: WindowInsets
     get() = WindowInsets()
 
 val WindowInsets.Companion.contentPaddingSmall: WindowInsets
     @Composable
+    @ReadOnlyComposable
     get() =
         WindowInsets(
             left = KatanaTheme.dimensions.contentPaddingSmall,
@@ -18,6 +20,7 @@ val WindowInsets.Companion.contentPaddingSmall: WindowInsets
 
 val WindowInsets.Companion.contentPaddingMedium: WindowInsets
     @Composable
+    @ReadOnlyComposable
     get() =
         WindowInsets(
             left = KatanaTheme.dimensions.contentPaddingMedium,
@@ -28,6 +31,7 @@ val WindowInsets.Companion.contentPaddingMedium: WindowInsets
 
 val WindowInsets.Companion.contentPaddingLarge: WindowInsets
     @Composable
+    @ReadOnlyComposable
     get() =
         WindowInsets(
             left = KatanaTheme.dimensions.contentPaddingLarge,

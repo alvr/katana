@@ -88,7 +88,7 @@ internal fun Katana(
             }
         }
 
-        AnimatedVisibility(uiState.loading) {
+        AnimatedVisibility(uiState.isLoading) {
             Box(modifier = Modifier.fillMaxSize().background(KatanaTheme.colorScheme.background))
         }
     }

@@ -40,7 +40,7 @@ internal class HomeViewModelTest : BehaviorSpec() {
             and("a deeplink without a valid token") {
                 `when`("saving the token") {
                     invalidTokens.forEach { token ->
-                        then("it should NOT be saved because is `$token`") {
+                        then("it should NOT be saved because is `${token ?: "null"}`") {
                             val viewModel = createHomeViewModel(token)
 
                             viewModel.test {
@@ -105,12 +105,12 @@ internal class HomeViewModelTest : BehaviorSpec() {
         given("an observer") {
             `when`("observing the session") {
                 and("is success") {
-                    then("it should set sessionActive to true") {
+                    then("it should set isSessionActive to true") {
                         val viewModel = createHomeViewModel(token = null)
 
                         every { observeActiveSession.flow } returns flowOf(true.right())
 
-                        viewModel.test { expectState { copy(sessionActive = true) } }
+                        viewModel.test { expectState { copy(isSessionActive = true) } }
                     }
                 }
 
@@ -123,7 +123,7 @@ internal class HomeViewModelTest : BehaviorSpec() {
                         viewModel.test { expectEffect(HomeEffect.ObserveSessionFailure) }
                     }
 
-                    then("it should set sessionActive to false") {
+                    then("it should set isSessionActive to false") {
                         val viewModel = createHomeViewModel(token = null)
 
                         every { observeActiveSession.flow } returns
@@ -134,8 +134,8 @@ internal class HomeViewModelTest : BehaviorSpec() {
                             }
 
                         viewModel.test {
-                            expectState { copy(sessionActive = true) }
-                            expectState { copy(sessionActive = false) }
+                            expectState { copy(isSessionActive = true) }
+                            expectState { copy(isSessionActive = false) }
                             expectEffect(HomeEffect.ObserveSessionFailure)
                         }
                     }

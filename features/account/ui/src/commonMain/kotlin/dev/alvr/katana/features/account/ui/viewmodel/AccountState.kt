@@ -6,7 +6,7 @@ import dev.alvr.katana.features.account.ui.entities.UserInfoUi
 
 @Immutable
 internal data class AccountState(
-    val error: Boolean = false,
-    val loading: Boolean = true,
+    val isError: Boolean = false,
+    val isLoading: Boolean = true,
     val userInfo: UserInfoUi? = null,
 ) : UiState

@@ -24,7 +24,7 @@ import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOf
 import okio.IOException
 
-@Suppress("UnusedFlow")
+@Suppress("UnusedFlow", "IgnoredReturnValue")
 internal class SessionLocalSourceTest : FreeSpec() {
     private val safe = mockk<KSafe>()
 
@@ -45,7 +45,9 @@ internal class SessionLocalSourceTest : FreeSpec() {
 
                     source.saveSession(anilistTokenMock).shouldBeRight(Unit)
 
-                    verify { safe.putDirect<String?>(AnilistTokenPrefKey.toString(), anilistTokenMock.token) }
+                    verify {
+                        safe.putDirect<String?>(key = AnilistTokenPrefKey.toString(), value = anilistTokenMock.token)
+                    }
                     verify { safe.putDirect<Boolean>(SessionActivePrefKey.toString(), true) }
                 }
 
@@ -79,12 +81,12 @@ internal class SessionLocalSourceTest : FreeSpec() {
 
                 listOf(
                         Triple(null as String?, false, false),
-                        Triple(null as String?, true, false),
+                        Triple(first = null as String?, second = true, third = false),
                         Triple(anilistTokenMock.token, false, false),
                         Triple(anilistTokenMock.token, true, true),
                     )
                     .forEach { (token, active, expected) ->
-                        "checking session active for token=$token and active=$active" {
+                        "checking session active for token=${token ?: "null"} and active=$active" {
                             every { safe.flow(AnilistTokenPrefKey, anyNullable()) } returns flowOf(token)
                             every { safe.flow(SessionActivePrefKey, any()) } returns flowOf(active)
                             source = createSessionLocalSourceTestGraph(safe).sessionLocalSource
@@ -94,7 +96,12 @@ internal class SessionLocalSourceTest : FreeSpec() {
                                 awaitComplete()
                             }
 
-                            verify { safe.getFlow<String?>(AnilistTokenPrefKey.toString(), null as String?) }
+                            verify {
+                                safe.getFlow<String?>(
+                                    key = AnilistTokenPrefKey.toString(),
+                                    defaultValue = null as String?,
+                                )
+                            }
                             verify { safe.getFlow<Boolean>(SessionActivePrefKey.toString(), false) }
                         }
                     }
@@ -112,7 +119,7 @@ internal class SessionLocalSourceTest : FreeSpec() {
                         awaitComplete()
                     }
 
-                    verify { safe.getFlow<String?>(AnilistTokenPrefKey.toString(), null) }
+                    verify { safe.getFlow<String?>(key = AnilistTokenPrefKey.toString(), defaultValue = null) }
                     verify { safe.getFlow<Boolean>(SessionActivePrefKey.toString(), false) }
                 }
 
@@ -126,7 +133,7 @@ internal class SessionLocalSourceTest : FreeSpec() {
                         awaitComplete()
                     }
 
-                    verify { safe.getFlow<String?>(AnilistTokenPrefKey.toString(), null) }
+                    verify { safe.getFlow<String?>(key = AnilistTokenPrefKey.toString(), defaultValue = null) }
                     verify { safe.getFlow<Boolean>(SessionActivePrefKey.toString(), false) }
                 }
 
@@ -157,13 +164,17 @@ internal class SessionLocalSourceTest : FreeSpec() {
                 "it's the saving token AND it's a common Exception" {
                     every { safe[AnilistTokenPrefKey] = anilistTokenMock.token } throws Exception()
                     source.saveSession(anilistTokenMock).shouldBeLeft(SessionFailure.SavingSession)
-                    verify { safe.putDirect<String?>(AnilistTokenPrefKey.toString(), anilistTokenMock.token) }
+                    verify {
+                        safe.putDirect<String?>(key = AnilistTokenPrefKey.toString(), value = anilistTokenMock.token)
+                    }
                 }
 
                 "it's the saving token AND it's a writing Exception" {
                     every { safe[AnilistTokenPrefKey] = anilistTokenMock.token } throws IOException("Oops.")
                     source.saveSession(anilistTokenMock).shouldBeLeft(SessionFailure.SavingSession)
-                    verify { safe.putDirect<String?>(AnilistTokenPrefKey.toString(), anilistTokenMock.token) }
+                    verify {
+                        safe.putDirect<String?>(key = AnilistTokenPrefKey.toString(), value = anilistTokenMock.token)
+                    }
                 }
 
                 "it's logging out AND it's a common Exception" {
@@ -184,7 +195,9 @@ internal class SessionLocalSourceTest : FreeSpec() {
 
                     source.saveSession(anilistTokenMock).shouldBeLeft(SessionFailure.SavingSession)
 
-                    verify { safe.putDirect<String?>(AnilistTokenPrefKey.toString(), anilistTokenMock.token) }
+                    verify {
+                        safe.putDirect<String?>(key = AnilistTokenPrefKey.toString(), value = anilistTokenMock.token)
+                    }
                     verify { safe.putDirect<Boolean>(SessionActivePrefKey.toString(), true) }
                 }
 
@@ -194,7 +207,9 @@ internal class SessionLocalSourceTest : FreeSpec() {
 
                     source.saveSession(anilistTokenMock).shouldBeLeft(SessionFailure.SavingSession)
 
-                    verify { safe.putDirect<String?>(AnilistTokenPrefKey.toString(), anilistTokenMock.token) }
+                    verify {
+                        safe.putDirect<String?>(key = AnilistTokenPrefKey.toString(), value = anilistTokenMock.token)
+                    }
                     verify { safe.putDirect<Boolean>(SessionActivePrefKey.toString(), true) }
                 }
 

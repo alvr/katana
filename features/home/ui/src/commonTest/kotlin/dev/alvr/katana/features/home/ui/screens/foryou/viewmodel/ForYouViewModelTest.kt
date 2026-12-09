@@ -31,13 +31,13 @@ internal class ForYouViewModelTest : BehaviorSpec() {
         given("an observer") {
             `when`("observing the welcome card visibility") {
                 and("is success") {
-                    then("it should set showWelcomeCard to true") {
+                    then("it should set isWelcomeCardVisible to true") {
                         every { observeWelcomeCardVisibility.flow } returns flowOf(true.right())
 
-                        viewModel.test { expectState { copy(showWelcomeCard = true) } }
+                        viewModel.test { expectState { copy(isWelcomeCardVisible = true) } }
                     }
 
-                    then("it should set showWelcomeCard to false") {
+                    then("it should set isWelcomeCardVisible to false") {
                         every { observeWelcomeCardVisibility.flow } returns flowOf(false.right())
 
                         viewModel.test {
@@ -47,7 +47,7 @@ internal class ForYouViewModelTest : BehaviorSpec() {
                 }
 
                 and("there is an error") {
-                    then("it should set showWelcomeCard to false") {
+                    then("it should set isWelcomeCardVisible to false") {
                         every { observeWelcomeCardVisibility.flow } returns
                             flow {
                                 emit(true.right())
@@ -56,8 +56,8 @@ internal class ForYouViewModelTest : BehaviorSpec() {
                             }
 
                         viewModel.test {
-                            expectState { copy(showWelcomeCard = true) }
-                            expectState { copy(showWelcomeCard = false) }
+                            expectState { copy(isWelcomeCardVisible = true) }
+                            expectState { copy(isWelcomeCardVisible = false) }
                         }
                     }
                 }
@@ -78,9 +78,9 @@ internal class ForYouViewModelTest : BehaviorSpec() {
                         every { observeWelcomeCardVisibility.flow } returns flowOf(true.right())
 
                         viewModel.test {
-                            expectState { copy(showWelcomeCard = true) }
+                            expectState { copy(isWelcomeCardVisible = true) }
                             intent(ForYouIntent.CloseWelcomeCard)
-                            expectState { copy(showWelcomeCard = false) }
+                            expectState { copy(isWelcomeCardVisible = false) }
                         }
                     }
                 }

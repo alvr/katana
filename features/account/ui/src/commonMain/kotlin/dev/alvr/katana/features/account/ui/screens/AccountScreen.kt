@@ -22,16 +22,16 @@ import dev.zacsweers.metrox.viewmodel.metroViewModel
 internal fun AccountScreen(navigator: AccountNavigator, viewModel: AccountViewModel = metroViewModel()) {
     val state by viewModel.collectUiStateWithLifecycle()
 
-    AccountScreen(userInfo = state.userInfo, onIntent = viewModel::intent)
+    AccountScreen(userInfo = state.userInfo, onLogoutClick = { viewModel.intent(AccountIntent.Logout) })
 }
 
 @Composable
-private fun AccountScreen(userInfo: UserInfoUi?, onIntent: (AccountIntent) -> Unit) {
+private fun AccountScreen(userInfo: UserInfoUi?, onLogoutClick: () -> Unit) {
     KatanaScaffold(topBar = { KatanaHomeTopAppBar(title = Res.string.title.value, subtitle = null) }) { paddingValues ->
         userInfo?.let { info ->
             UserInfo(
                 userInfo = info,
-                onLogoutClick = { onIntent(AccountIntent.Logout) },
+                onLogoutClick = onLogoutClick,
                 modifier = Modifier.padding(paddingValues),
             )
         }

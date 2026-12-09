@@ -61,10 +61,10 @@ internal class ListsViewModelTest : FreeSpec() {
 
                                 scope.viewModel.test {
                                     expectState {
-                                        empty.shouldBeTrue()
+                                        isListEmpty.shouldBeTrue()
                                         items.shouldBeEmpty()
 
-                                        copy(loading = false)
+                                        copy(isLoading = false)
                                     }
                                 }
 
@@ -77,7 +77,7 @@ internal class ListsViewModelTest : FreeSpec() {
 
                                 scope.viewModel.test {
                                     expectStateWithLists(scenario)
-                                    currentState.empty.shouldBeFalse()
+                                    currentState.isListEmpty.shouldBeFalse()
                                 }
 
                                 verifySuspend(mode = VerifyMode.exactly(1)) { scope.observeList(scenario.type) }
@@ -89,7 +89,7 @@ internal class ListsViewModelTest : FreeSpec() {
 
                                 scope.viewModel.test {
                                     expectStateWithLists(scenario)
-                                    currentState.empty.shouldBeFalse()
+                                    currentState.isListEmpty.shouldBeFalse()
 
                                     currentState.lists
                                         .shouldHaveSize(2)
@@ -109,8 +109,8 @@ internal class ListsViewModelTest : FreeSpec() {
 
                                 scope.viewModel.test {
                                     expectState {
-                                        empty.shouldBeTrue()
-                                        copy(error = true, loading = false)
+                                        isListEmpty.shouldBeTrue()
+                                        copy(isError = true, isLoading = false)
                                     }
 
                                     expectEffect(ListsEffect.LoadingListsFailure)
@@ -181,7 +181,7 @@ internal class ListsViewModelTest : FreeSpec() {
 
                                 scope.viewModel.test {
                                     expectStateWithLists(scenario)
-                                    currentState.empty.shouldBeFalse()
+                                    currentState.isListEmpty.shouldBeFalse()
                                     intent(ListsIntent.SelectList(scenario.listName2))
                                     expectState {
                                         items shouldBe persistentListOf(scenario.item2)
@@ -202,10 +202,10 @@ internal class ListsViewModelTest : FreeSpec() {
                                     intent(ListsIntent.SelectList(scenario.nonExistentListName))
 
                                     expectState {
-                                        empty.shouldBeTrue()
+                                        isListEmpty.shouldBeTrue()
                                         items.shouldBeEmpty()
 
-                                        copy(loading = false, selectedList = scenario.nonExistentListName)
+                                        copy(isLoading = false, selectedList = scenario.nonExistentListName)
                                     }
                                 }
 
@@ -221,10 +221,10 @@ internal class ListsViewModelTest : FreeSpec() {
                                     intent(ListsIntent.Search("non-existent entry"))
 
                                     expectState {
-                                        empty.shouldBeTrue()
+                                        isListEmpty.shouldBeTrue()
                                         items.shouldBeEmpty()
 
-                                        copy(loading = false, searchQuery = "non-existent entry")
+                                        copy(isLoading = false, searchQuery = "non-existent entry")
                                     }
                                 }
 
@@ -271,16 +271,16 @@ internal class ListsViewModelTest : FreeSpec() {
 
                                     intent(ListsIntent.Refresh)
 
-                                    expectState { copy(loading = true) }
+                                    expectState { copy(isLoading = true) }
                                     expectState {
-                                        empty.shouldBeTrue()
+                                        isListEmpty.shouldBeTrue()
                                         items.shouldBeEmpty()
 
                                         copy(
                                             collection = persistentMapOf(),
                                             selectedList = String.empty,
-                                            error = true,
-                                            loading = false,
+                                            isError = true,
+                                            isLoading = false,
                                         )
                                     }
                                     expectEffect(ListsEffect.LoadingListsFailure)
@@ -368,14 +368,14 @@ internal class ListsViewModelTest : FreeSpec() {
             items shouldBe persistentListOf(scenario.item1)
 
             copy(
-                loading = false,
+                isLoading = false,
                 selectedList = scenario.listName1,
                 collection =
                     persistentMapOf(
                         scenario.listName1 to persistentMapOf(ItemEntryId(Int.zero) to scenario.item1),
                         scenario.listName2 to persistentMapOf(ItemEntryId(Int.zero) to scenario.item2),
                     ),
-                error = false,
+                isError = false,
             )
         }
     }

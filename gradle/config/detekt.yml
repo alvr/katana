@@ -157,6 +157,8 @@ complexity:
     allowedArguments: 3
     ignoreMethods: []
     ignoreArgumentsMatchingNames: false
+    excludes:
+      - '**/symbols/**'
   NestedBlockDepth:
     active: true
     allowedDepth: 4
@@ -819,6 +821,8 @@ potential-bugs:
     allowAdjacentDifferentTypeParams: true
     allowSingleParamUse: true
     ignoreArgumentsMatchingNames: true
+    excludes:
+      - '**/symbols/**'
     ignoreFunctionCall: []
   UnnecessaryNotNullCheck:
     active: true
