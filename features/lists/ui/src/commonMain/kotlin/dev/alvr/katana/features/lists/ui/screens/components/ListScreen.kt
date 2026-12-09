@@ -52,22 +52,22 @@ internal fun ListScreen(
         }
     }
 
-    var showListSelector by rememberSaveable { mutableStateOf(false) }
+    var isListSelectorVisible by rememberSaveable { mutableStateOf(false) }
 
     ChangeListSheet(
-        visible = showListSelector,
+        visible = isListSelectorVisible,
         lists = state.lists,
         selectedList = state.selectedList,
-        onDismissRequest = { showListSelector = false },
+        onDismissRequest = { isListSelectorVisible = false },
         onClick = { name ->
-            showListSelector = false
+            isListSelectorVisible = false
             onIntent(ListsIntent.SelectList(name))
             lazyGridState.requestScrollToItem(Int.zero)
             katanaScaffoldState.resetToolbar()
         },
     )
 
-    val buttonsVisible = !state.error
+    val areButtonsVisible = !state.isError
 
     KatanaHomeScaffold(
         katanaScaffoldState = katanaScaffoldState,
@@ -75,10 +75,12 @@ internal fun ListScreen(
         subtitle = state.selectedList,
         searchPlaceholder = searchPlaceholder,
         onSearch = { search -> onIntent(ListsIntent.Search(search)) },
-        fab = { ChangeListButton(visible = buttonsVisible && state.lists.isNotEmpty()) { showListSelector = true } },
+        fab = {
+            ChangeListButton(visible = areButtonsVisible && state.lists.isNotEmpty()) { isListSelectorVisible = true }
+        },
     ) { paddingValues ->
         when {
-            state.error ->
+            state.isError ->
                 KatanaErrorState(
                     modifier = modifier.padding(paddingValues),
                     text = Res.string.error_message.value,
@@ -86,16 +88,16 @@ internal fun ListScreen(
                         onIntent(ListsIntent.Refresh)
                         katanaScaffoldState.resetToolbar()
                     },
-                    loading = state.loading,
+                    loading = state.isLoading,
                 )
-            state.empty && !state.loading ->
+            state.isListEmpty && !state.isLoading ->
                 KatanaEmptyState(modifier = modifier.padding(paddingValues), text = emptyState)
             else ->
                 MediaList(
                     lazyGridState = lazyGridState,
                     modifier = modifier.padding(paddingValues),
                     items = state.items,
-                    loading = state.loading,
+                    loading = state.isLoading,
                     onRefresh = { onIntent(ListsIntent.Refresh) },
                     onAddPlusOne = { entryId -> onIntent(ListsIntent.AddPlusOne(entryId)) },
                     onEditEntry = onEditEntry,

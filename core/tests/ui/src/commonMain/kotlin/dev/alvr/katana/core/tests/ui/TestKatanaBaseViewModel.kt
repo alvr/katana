@@ -21,27 +21,29 @@ import kotlinx.coroutines.test.TestCoroutineScheduler
 suspend fun <S : UiState, E : UiEffect, I : UiIntent> KatanaViewModel<S, E, I>.test(
     finalizationType: FinalizationType = FinalizationType.Ensure,
     test: suspend TestKatanaBaseViewModelScope<S, E, I>.() -> Unit,
-) = turbineScope {
-    val scheduler = KatanaTestMainDispatcherExtension.scheduler
+) {
+    turbineScope {
+        val scheduler = KatanaTestMainDispatcherExtension.scheduler
 
-    val uiState = uiState.map { state -> ItemState<S, E>(state) }
-    val effects = effects.map { effect -> ItemEffect<S, E>(effect) }
+        val uiState = uiState.map { state -> ItemState<S, E>(state) }
+        val effects = effects.map { effect -> ItemEffect<S, E>(effect) }
 
-    val testScope = CoroutineScope(currentCoroutineContext() + Dispatchers.Main)
-    val turbine = merge(uiState, effects).testIn(testScope)
-    val scope = TestKatanaBaseViewModelScopeImpl(turbine = turbine, viewModel = this@test, scheduler = scheduler)
+        val testScope = CoroutineScope(currentCoroutineContext() + Dispatchers.Main)
+        val turbine = merge(uiState, effects).testIn(testScope)
+        val scope = TestKatanaBaseViewModelScopeImpl(turbine = turbine, viewModel = this@test, scheduler = scheduler)
 
-    scope.skipInitialState()
-    scope.test()
+        scope.skipInitialState()
+        scope.test()
 
-    scheduler.advanceUntilIdle()
+        scheduler.advanceUntilIdle()
 
-    when (finalizationType) {
-        FinalizationType.Drop -> turbine.cancelAndIgnoreRemainingEvents()
-        FinalizationType.Ensure -> {
-            scope.ensureNoPendingEvents()
-            turbine.ensureAllEventsConsumed()
-            turbine.cancel()
+        when (finalizationType) {
+            FinalizationType.Drop -> turbine.cancelAndIgnoreRemainingEvents()
+            FinalizationType.Ensure -> {
+                scope.ensureNoPendingEvents()
+                turbine.ensureAllEventsConsumed()
+                turbine.cancel()
+            }
         }
     }
 }

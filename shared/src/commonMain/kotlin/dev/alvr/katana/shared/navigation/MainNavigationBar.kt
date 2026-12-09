@@ -31,13 +31,13 @@ private class MainNavigationBar(
     override val screen: KatanaDestination,
     override val icon: ImageVector,
     override val label: StringResource,
-    override val requireSession: Boolean,
+    override val isSessionRequired: Boolean,
 ) : MainNavigationBarItem {
     override fun toString(): String = label.key
 }
 
 internal interface MainNavigationBarItem : KatanaNavigationBarItem {
-    val requireSession: Boolean
+    val isSessionRequired: Boolean
 }
 
 internal val mainNavigationBarItems: ImmutableList<MainNavigationBarItem> =
@@ -46,30 +46,30 @@ internal val mainNavigationBarItems: ImmutableList<MainNavigationBarItem> =
             screen = HomeDestination.Root,
             icon = KatanaSymbols.Home,
             label = Res.string.navigation_bar_home,
-            requireSession = false,
+            isSessionRequired = false,
         ),
         MainNavigationBar(
             screen = AnimeListsDestination.Root,
             icon = KatanaSymbols.AnimeLibrary,
             label = Res.string.navigation_bar_anime,
-            requireSession = true,
+            isSessionRequired = true,
         ),
         MainNavigationBar(
             screen = MangaListsDestination.Root,
             icon = KatanaSymbols.MangaLibrary,
             label = Res.string.navigation_bar_manga,
-            requireSession = true,
+            isSessionRequired = true,
         ),
         MainNavigationBar(
             screen = ExploreDestination.Root,
             icon = KatanaSymbols.Explore,
             label = Res.string.navigation_bar_explore,
-            requireSession = false,
+            isSessionRequired = false,
         ),
         MainNavigationBar(
             screen = AccountDestination.Root,
             icon = KatanaSymbols.AccountCircle,
             label = Res.string.navigation_bar_account,
-            requireSession = false,
+            isSessionRequired = false,
         ),
     )

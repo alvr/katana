@@ -35,8 +35,8 @@ internal class ForYouViewModel(
         execute(
             useCase = observeWelcomeCardVisibilityUseCase,
             params = Unit,
-            onFailure = { state { copy(showWelcomeCard = false) } },
-            onSuccess = { isVisible -> state { copy(showWelcomeCard = isVisible) } },
+            onFailure = { state { copy(isWelcomeCardVisible = false) } },
+            onSuccess = { isVisible -> state { copy(isWelcomeCardVisible = isVisible) } },
         )
     }
 
@@ -45,8 +45,8 @@ internal class ForYouViewModel(
         execute(
             useCase = hideWelcomeCardUseCase,
             params = Unit,
-            onFailure = { state { copy(showWelcomeCard = false) } },
-            onSuccess = { state { copy(showWelcomeCard = false) } },
+            onFailure = { state { copy(isWelcomeCardVisible = false) } },
+            onSuccess = { state { copy(isWelcomeCardVisible = false) } },
         )
     }
 

@@ -42,7 +42,7 @@ internal class MetroAppComponentFactory : AppComponentFactory() {
     }
 }
 
-private class ComponentState(
+private data class ComponentState(
     val activityProviders: Map<KClass<out Activity>, () -> Activity>,
     val viewModelFactory: MetroViewModelFactory,
 )

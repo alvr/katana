@@ -115,13 +115,21 @@ internal class AnimeEntryMapperTest :
                                     format = CommonMediaEntry.Format.ONA,
                                 ),
                             episodes = 1000,
-                            nextEpisode = MediaEntry.Anime.NextEpisode(1001, LocalDateTime(2009, 5, 5, 10, 0, 0)),
+                            nextEpisode =
+                                MediaEntry.Anime.NextEpisode(
+                                    1001,
+                                    LocalDateTime(year = 2009, month = 5, day = 5, hour = 10, minute = 0, second = 0),
+                                ),
                         )
                     result shouldBeEqual
                         MediaEntry.Anime(
                             entry = entry.mediaEntry(),
                             episodes = 1000,
-                            nextEpisode = MediaEntry.Anime.NextEpisode(1001, LocalDateTime(2009, 5, 5, 10, 0, 0)),
+                            nextEpisode =
+                                MediaEntry.Anime.NextEpisode(
+                                    1001,
+                                    LocalDateTime(year = 2009, month = 5, day = 5, hour = 10, minute = 0, second = 0),
+                                ),
                         )
                 }
             }

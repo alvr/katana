@@ -30,12 +30,12 @@ internal class CommonListItemMapperTest : FreeSpec() {
             progress = 132,
             total = null,
             repeat = 1,
-            private = false,
+            isPrivate = false,
             notes = String.noData,
-            hiddenFromStatusLists = true,
-            startedAt = LocalDate(2022, 7, 20),
-            completedAt = LocalDate(2022, 7, 20),
-            updatedAt = LocalDateTime(2022, 8, 14, 9, 0),
+            isHiddenFromStatusLists = true,
+            startedAt = LocalDate(year = 2022, month = 7, day = 20),
+            completedAt = LocalDate(year = 2022, month = 7, day = 20),
+            updatedAt = LocalDateTime(year = 2022, month = 8, day = 14, hour = 9, minute = 0),
             nextEpisode = null,
         )
     private val mangaListItem =
@@ -51,12 +51,12 @@ internal class CommonListItemMapperTest : FreeSpec() {
             volumesProgress = 12,
             volumesTotal = Arb.int().next(),
             repeat = Int.zero,
-            private = true,
+            isPrivate = true,
             notes = String.noData,
-            hiddenFromStatusLists = false,
-            startedAt = LocalDate(2022, 7, 20),
-            completedAt = LocalDate(2022, 7, 20),
-            updatedAt = LocalDateTime(2022, 8, 14, 9, 0),
+            isHiddenFromStatusLists = false,
+            startedAt = LocalDate(year = 2022, month = 7, day = 20),
+            completedAt = LocalDate(year = 2022, month = 7, day = 20),
+            updatedAt = LocalDateTime(year = 2022, month = 8, day = 14, hour = 9, minute = 0),
         )
 
     private val animeMediaList =
@@ -66,12 +66,12 @@ internal class CommonListItemMapperTest : FreeSpec() {
             progress = 132,
             progressVolumes = null,
             repeat = 1,
-            private = false,
+            isPrivate = false,
             notes = String.noData,
-            hiddenFromStatusLists = true,
-            startedAt = LocalDate(2022, 7, 20),
-            completedAt = LocalDate(2022, 7, 20),
-            updatedAt = LocalDateTime(2022, 8, 14, 9, 0),
+            isHiddenFromStatusLists = true,
+            startedAt = LocalDate(year = 2022, month = 7, day = 20),
+            completedAt = LocalDate(year = 2022, month = 7, day = 20),
+            updatedAt = LocalDateTime(year = 2022, month = 8, day = 14, hour = 9, minute = 0),
         )
     private val mangaMediaList =
         MediaList(
@@ -80,12 +80,12 @@ internal class CommonListItemMapperTest : FreeSpec() {
             progress = 46,
             progressVolumes = 12,
             repeat = Int.zero,
-            private = true,
+            isPrivate = true,
             notes = String.noData,
-            hiddenFromStatusLists = false,
-            startedAt = LocalDate(2022, 7, 20),
-            completedAt = LocalDate(2022, 7, 20),
-            updatedAt = LocalDateTime(2022, 8, 14, 9, 0),
+            isHiddenFromStatusLists = false,
+            startedAt = LocalDate(year = 2022, month = 7, day = 20),
+            completedAt = LocalDate(year = 2022, month = 7, day = 20),
+            updatedAt = LocalDateTime(year = 2022, month = 8, day = 14, hour = 9, minute = 0),
         )
 
     init {

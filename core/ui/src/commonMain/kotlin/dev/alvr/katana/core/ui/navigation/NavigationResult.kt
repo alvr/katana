@@ -40,9 +40,10 @@ internal fun <R : Any> NavigationResult(
         val resultKey = serializer.resultKey
         val observer = LifecycleEventObserver { _, event ->
             if (event == Lifecycle.Event.ON_RESUME && backStackEntry.savedStateHandle.contains(resultKey)) {
-                val result = backStackEntry.savedStateHandle.remove<String>(resultKey)!!
-                val decoded = Json.decodeFromString(serializer, result)
-                onResultRemembered(decoded)
+                val result = backStackEntry.savedStateHandle.remove<String>(resultKey)
+                if (result != null) {
+                    onResultRemembered(Json.decodeFromString(serializer, result))
+                }
             }
         }
         backStackEntry.lifecycle.addObserver(observer)
@@ -54,7 +55,8 @@ internal fun <R : Any> NavigationResult(
 inline fun <reified R : Any> NavController.setNavigationResult(data: R) {
     val serializer = serializer<R>()
     val result = Json.encodeToString(serializer, data)
-    previousBackStackEntry?.savedStateHandle?.set(serializer.resultKey, result)
+    val entry = previousBackStackEntry ?: return
+    entry.savedStateHandle[serializer.resultKey] = result
 }
 
 @PublishedApi

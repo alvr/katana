@@ -26,16 +26,20 @@ internal class KatanaViewModel(private val observeActiveSessionUseCase: ObserveA
             useCase = observeActiveSessionUseCase,
             params = Unit,
             onFailure = {
-                state { copy(loading = false, sessionActive = false, navigationBarItems = navigationBarItems()) }
+                state { copy(isLoading = false, isSessionActive = false, navigationBarItems = navigationBarItems()) }
             },
             onSuccess = { isActive ->
                 state {
-                    copy(loading = false, sessionActive = isActive, navigationBarItems = navigationBarItems(isActive))
+                    copy(
+                        isLoading = false,
+                        isSessionActive = isActive,
+                        navigationBarItems = navigationBarItems(isSessionActive = isActive),
+                    )
                 }
             },
         )
     }
 
-    private fun navigationBarItems(sessionActive: Boolean = false) =
-        mainNavigationBarItems.filterNot { it.requireSession && !sessionActive }.toImmutableList()
+    private fun navigationBarItems(isSessionActive: Boolean = false) =
+        mainNavigationBarItems.filterNot { it.isSessionRequired && !isSessionActive }.toImmutableList()
 }

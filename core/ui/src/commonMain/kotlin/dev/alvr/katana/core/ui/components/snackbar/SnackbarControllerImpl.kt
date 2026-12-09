@@ -68,7 +68,7 @@ internal class SnackbarControllerImpl : SnackbarController {
         LifecycleStartEffect(messages, snackbarHostState) {
             val job = lifecycleScope.launch {
                 messages.receiveAsFlow().collect { message ->
-                    var shown = false
+                    var isShown = false
 
                     try {
                         snackbarHostState.showSnackbar(
@@ -79,9 +79,9 @@ internal class SnackbarControllerImpl : SnackbarController {
                             onAction = message.onAction,
                             onDismiss = message.onDismiss,
                         )
-                        shown = true
+                        isShown = true
                     } finally {
-                        if (!shown) {
+                        if (!isShown) {
                             messages.trySend(message)
                         }
                     }

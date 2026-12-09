@@ -83,7 +83,7 @@ internal fun HomeScreen(homeNavigator: HomeNavigator, viewModel: HomeViewModel, 
             modifier = Modifier.fillMaxSize().padding(paddingValues),
             navigator = homeNavigator,
             pagerState = pagerState,
-            sessionActive = uiState.sessionActive,
+            sessionActive = uiState.isSessionActive,
         )
     }
 }

@@ -57,10 +57,10 @@ internal class HomeViewModel(
             useCase = observeActiveSessionUseCase,
             params = Unit,
             onFailure = {
-                state { copy(sessionActive = false) }
+                state { copy(isSessionActive = false) }
                 effect(HomeEffect.ObserveSessionFailure)
             },
-            onSuccess = { isActive -> state { copy(sessionActive = isActive) } },
+            onSuccess = { isActive -> state { copy(isSessionActive = isActive) } },
         )
     }
 

@@ -17,19 +17,21 @@ import kotlin.reflect.KProperty
 object KatanaSymbols
 
 @Stable
-internal class KatanaSymbol(private val autoMirror: Boolean = false, private val builder: PathBuilder.() -> Unit) :
+internal class KatanaSymbol(private val isAutoMirrored: Boolean = false, private val builder: PathBuilder.() -> Unit) :
     ReadOnlyProperty<KatanaSymbols, ImageVector> {
     private var symbol: ImageVector? = null
 
     override fun getValue(thisRef: KatanaSymbols, property: KProperty<*>): ImageVector =
         symbol
-            ?: materialSymbol(name = property.name, autoMirror = autoMirror) { materialPath(pathBuilder = builder) }
+            ?: materialSymbol(name = property.name, isAutoMirrored = isAutoMirrored) {
+                    materialPath(pathBuilder = builder)
+                }
                 .also { imageVector -> symbol = imageVector }
 }
 
 private inline fun materialSymbol(
     name: String,
-    autoMirror: Boolean = false,
+    isAutoMirrored: Boolean = false,
     block: ImageVector.Builder.() -> Unit,
 ): ImageVector =
     ImageVector.Builder(
@@ -38,7 +40,7 @@ private inline fun materialSymbol(
             defaultHeight = MaterialSymbolSize,
             viewportWidth = MaterialSymbolViewport,
             viewportHeight = MaterialSymbolViewport,
-            autoMirror = autoMirror,
+            autoMirror = isAutoMirrored,
         )
         .apply(block)
         .build()

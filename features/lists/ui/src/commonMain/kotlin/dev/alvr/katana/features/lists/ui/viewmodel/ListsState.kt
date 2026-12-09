@@ -14,8 +14,8 @@ import kotlinx.collections.immutable.toImmutableMap
 @Immutable
 internal data class ListsState(
     val selectedList: String = String.empty,
-    val error: Boolean = false,
-    val loading: Boolean = true,
+    val isError: Boolean = false,
+    val isLoading: Boolean = true,
     private val collection: ListsCollection<MediaListItem> = persistentMapOf(),
     private val searchQuery: String = String.empty,
 ) : UiState {
@@ -29,7 +29,7 @@ internal data class ListsState(
         }
 
     val items = entries.values.toImmutableList()
-    val empty = items.isEmpty()
+    val isListEmpty = items.isEmpty()
     val lists = collection.toUserList()
 
     @CoverageExcluded
@@ -39,8 +39,8 @@ internal data class ListsState(
 
         other as ListsState
 
-        if (error != other.error) return false
-        if (loading != other.loading) return false
+        if (isError != other.isError) return false
+        if (isLoading != other.isLoading) return false
         if (selectedList != other.selectedList) return false
         if (collection != other.collection) return false
         if (items != other.items) return false
@@ -50,8 +50,8 @@ internal data class ListsState(
 
     @CoverageExcluded
     override fun hashCode(): Int {
-        var result = error.hashCode()
-        result = 31 * result + loading.hashCode()
+        var result = isError.hashCode()
+        result = 31 * result + isLoading.hashCode()
         result = 31 * result + selectedList.hashCode()
         result = 31 * result + collection.hashCode()
         result = 31 * result + items.hashCode()

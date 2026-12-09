@@ -33,7 +33,7 @@ internal class MediaEntryMapperTest :
             }
 
             listOf(MediaFormat.UNKNOWN__, null).forEach { format ->
-                "MediaFormat $format should be ${CommonMediaEntry.Format.UNKNOWN}" {
+                "MediaFormat ${format ?: "null"} should be ${CommonMediaEntry.Format.UNKNOWN}" {
                     MediaEntryFragment(
                             __typename = "MediaEntry",
                             id = Int.zero,

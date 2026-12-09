@@ -105,13 +105,13 @@ jobs:
         with:
           name: static-report
           path: |
-            build/reports/detekt/detekt.xml
+            build/reports/detekt/*.xml
             **/build/reports/lint-results-debug.xml
           retention-days: 1
       - name: Analyze detekt report
         uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
-          sarif_file: build/reports/detekt/all.sarif
+          sarif_file: build/reports/detekt/detekt.sarif
           checkout_path: ${{ github.workspace }}
 
   unit-tests:

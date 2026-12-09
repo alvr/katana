@@ -11,9 +11,9 @@ internal fun MediaList.toMutation() =
         progress = progress.optional,
         progressVolumes = progressVolumes.optional,
         repeat = repeat.optional,
-        private = private.optional,
+        private = isPrivate.optional,
         notes = notes.optional,
-        hiddenFromStatusLists = hiddenFromStatusLists.optional,
+        hiddenFromStatusLists = isHiddenFromStatusLists.optional,
         startedAt = startedAt?.toFuzzyDate().optional,
         completedAt = completedAt?.toFuzzyDate().optional,
     )

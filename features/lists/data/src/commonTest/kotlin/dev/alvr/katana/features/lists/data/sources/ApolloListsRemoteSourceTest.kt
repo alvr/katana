@@ -194,9 +194,9 @@ internal class ApolloListsRemoteSourceTest : FreeSpec() {
                                 progress shouldBe Int.zero
                                 progressVolumes.shouldBeNull()
                                 repeat shouldBe Int.zero
-                                private.shouldBeFalse()
+                                isPrivate.shouldBeFalse()
                                 notes.shouldBeEmpty()
-                                hiddenFromStatusLists.shouldBeFalse()
+                                isHiddenFromStatusLists.shouldBeFalse()
                                 startedAt.shouldBeNull()
                                 completedAt.shouldBeNull()
                             }
@@ -290,11 +290,11 @@ internal class ApolloListsRemoteSourceTest : FreeSpec() {
                                 progress shouldBe 12
                                 progressVolumes.shouldBeNull()
                                 repeat shouldBe 2
-                                private.shouldBeTrue()
+                                isPrivate.shouldBeTrue()
                                 notes shouldBe "My notes :)"
-                                hiddenFromStatusLists.shouldBeTrue()
-                                startedAt?.shouldBeEqualComparingTo(LocalDate(1999, 12, 23))
-                                completedAt?.shouldBeEqualComparingTo(LocalDate(2009, 5, 5))
+                                isHiddenFromStatusLists.shouldBeTrue()
+                                startedAt?.shouldBeEqualComparingTo(LocalDate(year = 1999, month = 12, day = 23))
+                                completedAt?.shouldBeEqualComparingTo(LocalDate(year = 2009, month = 5, day = 5))
                             }
 
                             with(entry.entry) {
@@ -308,7 +308,15 @@ internal class ApolloListsRemoteSourceTest : FreeSpec() {
                                 format shouldBe CommonMediaEntry.Format.TV
                                 episodes shouldBe 23
                                 with(nextEpisode.shouldNotBeNull()) {
-                                    at shouldBeEqualComparingTo LocalDateTime(2022, 4, 12, 19, 0, 0)
+                                    at shouldBeEqualComparingTo
+                                        LocalDateTime(
+                                            year = 2022,
+                                            month = 4,
+                                            day = 12,
+                                            hour = 19,
+                                            minute = 0,
+                                            second = 0,
+                                        )
                                     number shouldBe 13
                                 }
                             }
@@ -468,9 +476,9 @@ internal class ApolloListsRemoteSourceTest : FreeSpec() {
                                 progress shouldBe Int.zero
                                 progressVolumes.shouldBeNull()
                                 repeat shouldBe Int.zero
-                                private.shouldBeFalse()
+                                isPrivate.shouldBeFalse()
                                 notes.shouldBeEmpty()
-                                hiddenFromStatusLists.shouldBeFalse()
+                                isHiddenFromStatusLists.shouldBeFalse()
                                 startedAt.shouldBeNull()
                                 completedAt.shouldBeNull()
                             }
@@ -560,11 +568,11 @@ internal class ApolloListsRemoteSourceTest : FreeSpec() {
                                 progress shouldBe 12
                                 progressVolumes shouldBe 1
                                 repeat shouldBe 2
-                                private.shouldBeTrue()
+                                isPrivate.shouldBeTrue()
                                 notes shouldBe "My notes :)"
-                                hiddenFromStatusLists.shouldBeTrue()
-                                startedAt?.shouldBeEqualComparingTo(LocalDate(1999, 12, 23))
-                                completedAt?.shouldBeEqualComparingTo(LocalDate(2009, 5, 5))
+                                isHiddenFromStatusLists.shouldBeTrue()
+                                startedAt?.shouldBeEqualComparingTo(LocalDate(year = 1999, month = 12, day = 23))
+                                completedAt?.shouldBeEqualComparingTo(LocalDate(year = 2009, month = 5, day = 5))
                             }
 
                             with(entry.entry) {

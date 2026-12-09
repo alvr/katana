@@ -29,7 +29,7 @@ import kotlinx.coroutines.launch
 @Stable
 @DefaultBinding<ViewModel>
 @OptIn(ExperimentalMetroApi::class)
-abstract class KatanaViewModel<S : UiState, E : UiEffect, I : UiIntent>(initialState: S) : ViewModel() {
+open class KatanaViewModel<S : UiState, E : UiEffect, I : UiIntent>(initialState: S) : ViewModel() {
 
     private val initialized = atomic(false)
 

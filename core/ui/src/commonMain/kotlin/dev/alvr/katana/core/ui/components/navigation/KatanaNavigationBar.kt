@@ -43,12 +43,10 @@ private fun <T : KatanaNavigationBarItem> BottomNavigationBar(
 ) {
     NavigationBar(modifier = modifier) {
         items.fastForEach { item ->
-            val selected = isSelected(item)
-
             NavigationBarItem(
                 icon = { NavigationBarIcon(item) },
                 label = { NavigationBarLabel(item) },
-                selected = selected,
+                selected = isSelected(item),
                 onClick = { onClick(item) },
                 alwaysShowLabel = false,
             )
@@ -66,12 +64,10 @@ private fun <T : KatanaNavigationBarItem> RailNavigationBar(
     NavigationRail(modifier = modifier) {
         Spacer(Modifier.weight(1f))
         items.fastForEach { item ->
-            val selected = isSelected(item)
-
             NavigationRailItem(
                 icon = { NavigationBarIcon(item) },
                 label = { NavigationBarLabel(item) },
-                selected = selected,
+                selected = isSelected(item),
                 onClick = { onClick(item) },
                 alwaysShowLabel = false,
             )

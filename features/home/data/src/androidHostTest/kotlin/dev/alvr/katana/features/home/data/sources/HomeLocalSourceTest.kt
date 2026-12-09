@@ -20,7 +20,7 @@ import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOf
 import okio.IOException
 
-@Suppress("UnusedFlow")
+@Suppress("UnusedFlow", "IgnoredReturnValue")
 internal class HomeLocalSourceTest : FreeSpec() {
     private val safe = mockk<KSafe>()
 

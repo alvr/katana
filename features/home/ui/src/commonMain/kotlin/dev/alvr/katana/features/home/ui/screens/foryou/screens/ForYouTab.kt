@@ -64,29 +64,38 @@ private fun ForYouTab(
         contentPadding = WindowInsets.contentPaddingMedium.asPaddingValues(),
         verticalArrangement = Arrangement.spacedBy(KatanaTheme.dimensions.itemSpacing),
     ) {
-        if (!sessionActive && uiState.showWelcomeCard) {
+        if (!sessionActive && uiState.isWelcomeCardVisible) {
             item(key = "welcome_card", contentType = ForYouItemContentType.WelcomeCard) {
-                WelcomeCard(modifier = Modifier.animateItem(), onIntent = onIntent)
+                WelcomeCard(
+                    modifier = Modifier.animateItem(),
+                    onCloseClick = { onIntent(ForYouIntent.CloseWelcomeCard) },
+                )
             }
         }
 
         if (sessionActive) {
             item(key = "watching", contentType = ForYouItemContentType.ListSection) {
-                Watching(modifier = Modifier.animateItem(), onIntent = onIntent)
+                Watching(
+                    modifier = Modifier.animateItem(),
+                    onNavigateClick = { onIntent(ForYouIntent.NavigateToAnimeLists) },
+                )
             }
             item(key = "reading", contentType = ForYouItemContentType.ListSection) {
-                Reading(modifier = Modifier.animateItem(), onIntent = onIntent)
+                Reading(
+                    modifier = Modifier.animateItem(),
+                    onNavigateClick = { onIntent(ForYouIntent.NavigateToMangaLists) },
+                )
             }
         }
 
         item(key = "trending", contentType = ForYouItemContentType.ListSection) {
-            Trending(modifier = Modifier.animateItem(), onIntent = onIntent)
+            Trending(modifier = Modifier.animateItem(), onNavigateClick = { onIntent(ForYouIntent.NavigateToTrending) })
         }
         item(key = "popular", contentType = ForYouItemContentType.ListSection) {
-            Popular(modifier = Modifier.animateItem(), onIntent = onIntent)
+            Popular(modifier = Modifier.animateItem(), onNavigateClick = { onIntent(ForYouIntent.NavigateToPopular) })
         }
         item(key = "upcoming", contentType = ForYouItemContentType.ListSection) {
-            Upcoming(modifier = Modifier.animateItem(), onIntent = onIntent)
+            Upcoming(modifier = Modifier.animateItem(), onNavigateClick = { onIntent(ForYouIntent.NavigateToUpcoming) })
         }
     }
 }

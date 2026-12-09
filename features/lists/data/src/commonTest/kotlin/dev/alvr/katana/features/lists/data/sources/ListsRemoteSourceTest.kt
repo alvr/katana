@@ -55,7 +55,7 @@ internal class ListsRemoteSourceTest : FreeSpec() {
         "querying" -
             {
                 queryList(source).forEach { (data, type, flow) ->
-                    "the server responded with data or not ($data, $type)" {
+                    "the server responded with data or not (${data ?: "null"}, $type)" {
                         everySuspend { getUserId(Unit) } returns UserId.right()
                         val response =
                             ApolloResponse.Builder(operation = mediaListCollectionQueryMock, requestUuid = uuid4())
@@ -76,7 +76,7 @@ internal class ListsRemoteSourceTest : FreeSpec() {
                         verifySuspend { getUserId(Unit) }
                     }
 
-                    "a HTTP error occurs ($data, $type)" {
+                    "a HTTP error occurs (${data ?: "null"}, $type)" {
                         everySuspend { getUserId(Unit) } returns UserId.right()
                         val response =
                             ApolloResponse.Builder(operation = mediaListCollectionQueryMock, requestUuid = uuid4())
@@ -95,14 +95,14 @@ internal class ListsRemoteSourceTest : FreeSpec() {
 
                 "with errors" -
                     {
-                        val mockServer = MockServer()
+                        @Suppress("MissingUseCall") val mockServer = MockServer()
                         val badClient = ApolloClient.Builder().serverUrl(mockServer.url()).build()
                         val source =
                             createListsRemoteSourceTestGraph(badClient, getUserId, reloadInterceptor).listsRemoteSource
 
                         afterSpec { mockServer.close() }
 
-                        mockServer.badClient(source).forEach { (type, enqueueAction, flow) ->
+                        mockServer.badClient(source).forEach { (_, enqueueAction, flow) ->
                             "a HTTP error occurs" {
                                 everySuspend { getUserId(Unit) } returns UserId.right()
                                 enqueueAction()
@@ -162,7 +162,7 @@ internal class ListsRemoteSourceTest : FreeSpec() {
                                 when (t) {
                                     MediaType.ANIME -> source.animeCollection
                                     MediaType.MANGA -> source.mangaCollection
-                                    else -> error("Unknown type")
+                                    MediaType.UNKNOWN__ -> error("Unknown type")
                                 },
                         ),
                     )
@@ -189,7 +189,7 @@ internal class ListsRemoteSourceTest : FreeSpec() {
                                 when (t) {
                                     MediaType.ANIME -> source.animeCollection
                                     MediaType.MANGA -> source.mangaCollection
-                                    else -> error("Unknown type")
+                                    MediaType.UNKNOWN__ -> error("Unknown type")
                                 },
                         ),
                     )

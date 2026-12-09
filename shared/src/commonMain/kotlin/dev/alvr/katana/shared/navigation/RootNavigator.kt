@@ -118,15 +118,16 @@ internal fun rememberKatanaNavigator(): RootNavigator {
 }
 
 @Composable
-private fun NavHostController.loggerObserver() = apply {
+private fun NavHostController.loggerObserver(): NavHostController {
     if (KatanaBuildConfig.DEBUG) {
         DisposableEffect(this, LocalLifecycleOwner.current.lifecycle) {
             val listener = NavController.OnDestinationChangedListener { navController, destination, args ->
                 Logger.d(tag = LogTag) {
                     buildString {
-                        append("Navigating to route ${destination.route}")
+                        append("Navigating to route ${destination.route ?: "unknown"}")
 
-                        navController.previousBackStackEntry?.destination?.route?.let { previousRoute ->
+                        val previousRoute = navController.previousBackStackEntry?.run { destination.route }
+                        if (previousRoute != null) {
                             append(" from $previousRoute")
                         }
                     }
@@ -137,6 +138,8 @@ private fun NavHostController.loggerObserver() = apply {
             onDispose { removeOnDestinationChangedListener(listener) }
         }
     }
+
+    return this
 }
 
 private const val LogTag = "KatanaNavigator"

@@ -109,8 +109,8 @@ private fun MediaList(
         items(
             items = items,
             key = { it.entryId.value },
-            contentType = {
-                when (it) {
+            contentType = { entry ->
+                when (entry) {
                     is MediaListItem.AnimeListItem -> MediaListItemContentType.Anime
                     is MediaListItem.MangaListItem -> MediaListItemContentType.Manga
                 }

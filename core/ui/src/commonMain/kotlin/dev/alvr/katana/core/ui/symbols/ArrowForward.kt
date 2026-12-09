@@ -1,7 +1,7 @@
 package dev.alvr.katana.core.ui.symbols
 
 val KatanaSymbols.ArrowForward by
-    KatanaSymbol(autoMirror = true) {
+    KatanaSymbol(isAutoMirrored = true) {
         moveTo(647f, 520f)
         lineTo(200f, 520f)
         quadToRelative(-17f, 0f, -28.5f, -11.5f)

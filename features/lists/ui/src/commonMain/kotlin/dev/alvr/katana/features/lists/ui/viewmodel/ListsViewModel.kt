@@ -50,14 +50,14 @@ internal class ListsViewModel(
     }
 
     private fun observeLists() {
-        state { copy(loading = true) }
+        state { copy(isLoading = true) }
 
         execute(
             useCase = observeListUseCase,
             params = type,
             onFailure = {
                 state {
-                    copy(collection = persistentMapOf(), selectedList = String.empty, error = true, loading = false)
+                    copy(collection = persistentMapOf(), selectedList = String.empty, isError = true, isLoading = false)
                 }
                 effect(ListsEffect.LoadingListsFailure)
             },
@@ -67,7 +67,7 @@ internal class ListsViewModel(
                 state {
                     val selectedList = selectedList.ifEmpty { collection.keys.firstOrNull().orEmpty() }
 
-                    copy(collection = collection, selectedList = selectedList, error = false, loading = false)
+                    copy(collection = collection, selectedList = selectedList, isError = false, isLoading = false)
                 }
             },
         )
