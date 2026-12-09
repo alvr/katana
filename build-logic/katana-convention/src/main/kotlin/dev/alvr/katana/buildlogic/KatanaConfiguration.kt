@@ -6,7 +6,7 @@ import org.jetbrains.kotlin.gradle.dsl.KotlinVersion as KtVersion
 
 internal object KatanaConfiguration {
     const val CompileSdk = 37
-    const val CompileSdkMinor = 0
+    const val CompileSdkMinor = 2
     const val BuildTools = "37.0.0"
     const val PackageName = "dev.alvr.katana"
     const val MinSdk = 28
