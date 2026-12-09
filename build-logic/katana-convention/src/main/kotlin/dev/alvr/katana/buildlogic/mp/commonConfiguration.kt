@@ -19,6 +19,7 @@ internal fun Project.commonConfiguration(
     configureIos: KotlinNativeTarget.() -> Unit = {},
 ) {
     apply(plugin = "com.android.kotlin.multiplatform.library")
+    apply(plugin = "katana.detekt")
     apply(plugin = "org.jetbrains.kotlin.multiplatform")
     apply(plugin = "com.google.devtools.ksp")
     apply(plugin = "dev.zacsweers.metro")

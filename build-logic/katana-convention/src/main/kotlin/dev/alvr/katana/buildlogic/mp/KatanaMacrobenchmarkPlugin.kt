@@ -14,12 +14,19 @@ internal class KatanaMacrobenchmarkPlugin : Plugin<Project> {
     override fun apply(target: Project) {
         with(target) {
             apply(plugin = "com.android.test")
+            apply(plugin = "katana.detekt")
             apply(plugin = "androidx.baselineprofile")
 
             with(extensions) {
                 commonExtensions()
                 configure<TestExtension> {
-                    compileSdk = KatanaConfiguration.CompileSdk
+                    compileSdk {
+                        version =
+                            release(KatanaConfiguration.CompileSdk) {
+                                minorApiLevel = KatanaConfiguration.CompileSdkMinor
+                            }
+                    }
+                    buildToolsVersion = KatanaConfiguration.BuildTools
                     namespace = "${KatanaConfiguration.PackageName}.macrobenchmark"
                     targetProjectPath = ":app-android"
 
