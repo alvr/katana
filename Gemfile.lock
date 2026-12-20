@@ -113,7 +113,7 @@ GEM
       xcodeproj (>= 1.13.0, < 2.0.0)
       xcpretty (~> 0.4.1)
       xcpretty-travis-formatter (>= 0.0.3, < 2.0.0)
-    fastlane-plugin-appcircle_testing_distribution (0.4.2)
+    fastlane-plugin-appcircle_testing_distribution (0.6.0)
       rest-client
     fastlane-sirp (1.1.0)
     gh_inspector (1.1.3)
@@ -175,10 +175,10 @@ GEM
     jwt (3.4.0)
       base64
     logger (1.7.0)
-    mime-types (3.7.0)
+    mime-types (3.7.1)
       logger
       mime-types-data (~> 3.2025, >= 3.2025.0507)
-    mime-types-data (3.2026.0414)
+    mime-types-data (3.2026.1216)
     mini_magick (4.13.2)
     mini_mime (1.1.5)
     multi_json (1.21.2)
